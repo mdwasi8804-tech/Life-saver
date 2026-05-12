@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LifeSaver — Blood Finder</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- SPLASH -->
+  <div class="splash" id="splash">
+    <div class="splash-drop">🩸</div>
+    <div class="splash-title">Life<span>Saver</span></div>
+    <div class="splash-sub">Donate Blood · Save Lives</div>
+  </div>
+
+  <!-- AUTH SCREEN -->
+  <div class="auth-screen hidden" id="authScreen">
+    <div class="auth-top">
+      <div class="auth-logo">🩸</div>
+      <div class="auth-brand">Life<strong>Saver</strong></div>
+      <div class="auth-tagline">Donate Blood · Save Lives</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="auth-card" id="loginCard">
+      <h2>Welcome Back 👋</h2>
+      <p>Login to your donor account</p>
+      <div class="field-label">Email Address</div>
+      <input type="email" id="loginEmail" placeholder="your@email.com"/>
+      <div class="field-label">Password</div>
+      <div class="pass-wrap">
+        <input type="password" id="loginPass" placeholder="Your password"/>
+        <i class="fas fa-eye pass-eye" onclick="togglePass('loginPass',this)"></i>
+      </div>
+      <button class="btn-red full" onclick="loginUser()">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+      <div class="form-msg" id="loginMsg"></div>
+      <p class="auth-switch">Don't have an account? <a onclick="showAuth('register')">Register here</a></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="auth-card hidden" id="registerCard">
+      <h2>Create Account 🩸</h2>
+      <p>Join as a blood donor today</p>
+      <div class="field-label">Full Name</div>
+      <input type="text" id="regName" placeholder="Your full name"/>
+      <div class="field-label">Email Address</div>
+      <input type="email" id="regEmail" placeholder="your@email.com"/>
+      <div class="field-label">Password</div>
+      <div class="pass-wrap">
+        <input type="password" id="regPass" placeholder="Min 6 characters"/>
+        <i class="fas fa-eye pass-eye" onclick="togglePass('regPass',this)"></i>
+      </div>
+      <div class="field-label">Phone Number</div>
+      <input type="tel" id="regPhone" placeholder="10-digit number" maxlength="10"/>
+      <button class="btn-red full" onclick="registerUser()">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+      <div class="form-msg" id="registerMsg"></div>
+      <p class="auth-switch">Already have account? <a onclick="showAuth('login')">Login here</a></p>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="app hidden" id="app">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-logo">
+        <span class="nav-drop">🩸</span>
+        <span>Life<strong>Saver</strong></span>
+      </div>
+      <div class="nav-right">
+        <div class="nav-live"><span class="live-dot"></span> LIVE</div>
+        <button class="nav-profile-btn" onclick="goTo('page-profile')">
+          <i class="fas fa-user-circle"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-label"><i class="fas fa-heartbeat"></i> Be The Reason Someone Survives</div>
+        <h1>Donate Blood,<br/><span>Save Life.</span></h1>
+        <p>Every 2 seconds someone needs blood.<br/>Be ready. Be a hero.</p>
+        <div class="hero-actions">
+          <button class="btn-white" onclick="goTo('page-donate')"><i class="fas fa-heart"></i> Donate Blood</button>
+          <button class="btn-outline-white" onclick="goTo('page-search')"><i class="fas fa-search"></i> Find Blood</button>
+        </div>
+        <div class="drop f1">🩸</div>
+        <div class="drop f2">🩸</div>
+        <div class="drop f3">🩸</div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-item"><span class="stat-n" id="s-donors">0</span><span class="stat-l">Donors</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><span class="stat-n" id="s-avail">0</span><span class="stat-l">Available</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><span class="stat-n" id="s-emerg">0</span><span class="stat-l">Emergencies</span></div>
+      </div>
+
+      <div class="section-head">Quick Actions</div>
+      <div class="quick-grid">
+        <div class="quick-card red" onclick="goTo('page-donate')"><i class="fas fa-hand-holding-heart"></i><span>Register Donor</span></div>
+        <div class="quick-card dark" onclick="goTo('page-search')"><i class="fas fa-search-location"></i><span>Search Blood</span></div>
+        <div class="quick-card orange" onclick="goTo('page-emergency')"><i class="fas fa-ambulance"></i><span>Emergency</span></div>
+        <div class="quick-card blue" onclick="goTo('page-hospitals')"><i class="fas fa-hospital"></i><span>Hospitals</span></div>
+      </div>
+
+      <div class="section-head">Emergency</div>
+      <div class="emerg-card" onclick="goTo('page-emergency')">
+        <div class="emerg-left">
+          <div class="siren-wrap">🚨</div>
+          <div>
+            <div class="emerg-title">Need Blood Urgently?</div>
+            <div class="emerg-sub">Send instant SOS to all nearby donors</div>
+          </div>
+        </div>
+        <i class="fas fa-arrow-right emerg-arrow"></i>
+      </div>
+
+      <div class="section-head">Blood Groups We Cover</div>
+      <div class="blood-scroll">
+        <div class="blood-track">
+          <span class="btag">A+</span><span class="btag">A-</span>
+          <span class="btag">B+</span><span class="btag">B-</span>
+          <span class="btag">O+</span><span class="btag">O-</span>
+          <span class="btag">AB+</span><span class="btag">AB-</span>
+          <span class="btag">A+</span><span class="btag">A-</span>
+          <span class="btag">B+</span><span class="btag">B-</span>
+          <span class="btag">O+</span><span class="btag">O-</span>
+          <span class="btag">AB+</span><span class="btag">AB-</span>
+        </div>
+      </div>
+
+      <div class="section-head">Why Donate?</div>
+      <div class="why-row">
+        <div class="why-item"><div class="why-icon">❤️</div><div class="why-text"><strong>Save 3 Lives</strong><span>One donation helps 3 patients</span></div></div>
+        <div class="why-item"><div class="why-icon">⚡</div><div class="why-text"><strong>Only 10 Minutes</strong><span>That's all it takes to donate</span></div></div>
+        <div class="why-item"><div class="why-icon">🔄</div><div class="why-text"><strong>Replenishes Fast</strong><span>Body recovers in 24–48 hours</span></div></div>
+        <div class="why-item"><div class="why-icon">🏆</div><div class="why-text"><strong>Be a Hero</strong><span>Someone's life depends on you</span></div></div>
+      </div>
+
+      <div class="home-footer">
+        <div class="footer-logo">🩸 LifeSaver</div>
+        <div class="footer-tag">Donate Blood · Save Lives · Be a Hero</div>
+        <div class="footer-credit">Developed by M.W 💙</div>
+      </div>
+    </div>
+
+    <!-- DONATE PAGE -->
+    <div class="page" id="page-donate">
+      <div class="page-header">
+        <button class="back-btn" onclick="goTo('page-home')"><i class="fas fa-arrow-left"></i></button>
+        <div class="page-title">Register as Donor</div>
+      </div>
+      <div class="page-body">
+        <div class="form-hero">
+          <div class="form-hero-icon">🩸</div>
+          <div class="form-hero-text">Your blood can save up to <strong>3 lives</strong></div>
+        </div>
+
+        <div class="steps-indicator">
+          <div class="step-dot active" id="sd1">1</div>
+          <div class="step-line" id="sl1"></div>
+          <div class="step-dot" id="sd2">2</div>
+          <div class="step-line" id="sl2"></div>
+          <div class="step-dot" id="sd3">3</div>
+        </div>
+        <div class="steps-labels">
+          <span id="sl-1" class="active">Basic Info</span>
+          <span id="sl-2">Health Info</span>
+          <span id="sl-3">Confirm</span>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="form-step active" id="step1">
+          <div class="form-card">
+            <div class="field-label">Full Name</div>
+            <input type="text" id="dName" placeholder="Enter your full name"/>
+            <div class="field-label">Phone Number</div>
+            <input type="tel" id="dPhone" placeholder="10-digit mobile number" maxlength="10"/>
+            <div class="field-label">City / Area</div>
+            <input type="text" id="dCity" placeholder="Your city or area"/>
+            <div class="field-label">Blood Group</div>
+            <div class="blood-group-grid" id="bloodGroupGrid">
+              <div class="bg-option" onclick="selectGroup(this,'A+')">A+</div>
+              <div class="bg-option" onclick="selectGroup(this,'A-')">A-</div>
+              <div class="bg-option" onclick="selectGroup(this,'B+')">B+</div>
+              <div class="bg-option" onclick="selectGroup(this,'B-')">B-</div>
+              <div class="bg-option" onclick="selectGroup(this,'O+')">O+</div>
+              <div class="bg-option" onclick="selectGroup(this,'O-')">O-</div>
+              <div class="bg-option" onclick="selectGroup(this,'AB+')">AB+</div>
+              <div class="bg-option" onclick="selectGroup(this,'AB-')">AB-</div>
+            </div>
+            <div class="field-label">Units Available</div>
+            <input type="number" id="dUnits" placeholder="e.g. 1" min="1" max="5"/>
+            <button class="btn-red full" onclick="goStep(2)">Next <i class="fas fa-arrow-right"></i></button>
+            <div class="form-msg" id="msg1"></div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-step" id="step2">
+          <div class="form-card">
+            <div class="field-label">Age</div>
+            <input type="number" id="dAge" placeholder="Your age (18–65)" min="18" max="65"/>
+            <div class="field-label">Weight (kg)</div>
+            <input type="number" id="dWeight" placeholder="Minimum 50kg required" min="50"/>
+            <div class="field-label">Last Blood Donation Date</div>
+            <input type="date" id="dLastDonation" onchange="checkEligibility()"/>
+            <div id="eligibilityBox" class="eligibility-box hidden"></div>
+            <div class="field-label" style="margin-top:4px">Any Medical Conditions?</div>
+            <div class="condition-grid">
+              <div class="cond-opt" onclick="toggleCond(this,'Diabetes')">Diabetes</div>
+              <div class="cond-opt" onclick="toggleCond(this,'Blood Pressure')">BP</div>
+              <div class="cond-opt" onclick="toggleCond(this,'Heart Disease')">Heart</div>
+              <div class="cond-opt" onclick="toggleCond(this,'Asthma')">Asthma</div>
+              <div class="cond-opt none-opt" onclick="toggleCond(this,'None')">None ✅</div>
+            </div>
+            <div class="step-btns">
+              <button class="btn-outline-red" onclick="goStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+              <button class="btn-red" onclick="goStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="form-msg" id="msg2"></div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-step" id="step3">
+          <div class="form-card">
+            <div class="checklist-title">✅ Health Confirmation</div>
+            <p class="checklist-sub">Confirm all to complete registration</p>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" class="hc" onchange="updateProgress()"/><span class="check-box"></span><span>I am between 18–65 years old</span></label>
+              <label class="check-item"><input type="checkbox" class="hc" onchange="updateProgress()"/><span class="check-box"></span><span>My weight is above 50kg</span></label>
+              <label class="check-item"><input type="checkbox" class="hc" onchange="updateProgress()"/><span class="check-box"></span><span>I haven't donated in last 3 months</span></label>
+              <label class="check-item"><input type="checkbox" class="hc" onchange="updateProgress()"/><span class="check-box"></span><span>No fever, cold or infection currently</span></label>
+              <label class="check-item"><input type="checkbox" class="hc" onchange="updateProgress()"/><span class="check-box"></span><span>Not on any medication currently</span></label>
+              <label class="check-item"><input type="checkbox" class="hc" onchange="updateProgress()"/><span class="check-box"></span><span>Not pregnant or breastfeeding</span></label>
+              <label class="check-item"><input type="checkbox" class="hc" onchange="updateProgress()"/><span class="check-box"></span><span>All information provided is accurate</span></label>
+            </div>
+            <div class="cp-wrap">
+              <div class="cp-bar"><div class="cp-fill" id="cpFill"></div></div>
+              <div class="cp-text" id="cpText">0 / 7 confirmed</div>
+            </div>
+            <div class="toggle-field">
+              <span>Available to donate now?</span>
+              <label class="switch"><input type="checkbox" id="dAvail" checked/><span class="sw-slider"></span></label>
+            </div>
+            <div class="step-btns">
+              <button class="btn-outline-red" onclick="goStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+              <button class="btn-red" onclick="registerDonor()"><i class="fas fa-heart"></i> Register</button>
+            </div>
+            <div class="form-msg" id="donorMsg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH PAGE -->
+    <div class="page" id="page-search">
+      <div class="page-header">
+        <button class="back-btn" onclick="goTo('page-home')"><i class="fas fa-arrow-left"></i></button>
+        <div class="page-title">Find Blood</div>
+      </div>
+      <div class="page-body">
+        <div class="form-card">
+          <div class="field-label">Blood Group</div>
+          <div class="blood-group-grid" id="searchGroupGrid">
+            <div class="bg-option" onclick="selectSearchGroup(this,'A+')">A+</div>
+            <div class="bg-option" onclick="selectSearchGroup(this,'A-')">A-</div>
+            <div class="bg-option" onclick="selectSearchGroup(this,'B+')">B+</div>
+            <div class="bg-option" onclick="selectSearchGroup(this,'B-')">B-</div>
+            <div class="bg-option" onclick="selectSearchGroup(this,'O+')">O+</div>
+            <div class="bg-option" onclick="selectSearchGroup(this,'O-')">O-</div>
+            <div class="bg-option" onclick="selectSearchGroup(this,'AB+')">AB+</div>
+            <div class="bg-option" onclick="selectSearchGroup(this,'AB-')">AB-</div>
+          </div>
+          <div class="field-label">City / Area</div>
+          <input type="text" id="sCity" placeholder="City or area (optional)"/>
+          <div class="toggle-field">
+            <span>Available donors only</span>
+            <label class="switch"><input type="checkbox" id="sAvail" checked/><span class="sw-slider"></span></label>
+          </div>
+          <button class="btn-red full" onclick="searchDonors()"><i class="fas fa-search"></i> Search Donors</button>
+        </div>
+        <div id="searchResults"></div>
+      </div>
+    </div>
+
+    <!-- EMERGENCY PAGE -->
+    <div class="page" id="page-emergency">
+      <div class="page-header red-header">
+        <button class="back-btn white" onclick="goTo('page-home')"><i class="fas fa-arrow-left"></i></button>
+        <div class="page-title white">🚨 Emergency</div>
+      </div>
+      <div class="page-body">
+        <div class="emerg-hero">
+          <div class="emerg-hero-icon">🚨</div>
+          <div class="emerg-hero-text">Alert sent to ALL donors instantly</div>
+        </div>
+        <div class="form-card">
+          <div class="field-label">Blood Group Needed</div>
+          <input type="text" id="eBlood" placeholder="e.g. O+, AB-"/>
+          <div class="field-label">Hospital Name</div>
+          <input type="text" id="eHospital" placeholder="Hospital name"/>
+          <div class="field-label">Location</div>
+          <input type="text" id="eLocation" placeholder="City / Area"/>
+          <div class="field-label">Contact Number</div>
+          <input type="tel" id="ePhone" placeholder="10-digit number" maxlength="10"/>
+          <button class="btn-emergency full" onclick="sendEmergency()">🚨 Send Emergency Alert</button>
+          <div class="form-msg" id="emergMsg"></div>
+        </div>
+        <div class="section-head" style="padding:0 0 12px">Active Emergencies</div>
+        <div id="emergList"></div>
+      </div>
+    </div>
+
+    <!-- HOSPITALS PAGE -->
+    <div class="page" id="page-hospitals">
+      <div class="page-header">
+        <button class="back-btn" onclick="goTo('page-home')"><i class="fas fa-arrow-left"></i></button>
+        <div class="page-title">Nearby Hospitals</div>
+      </div>
+      <div class="page-body">
+        <div class="location-hero">
+          <div class="loc-icon">📍</div>
+          <div class="loc-text">We'll find hospitals near your real location</div>
+        </div>
+        <div class="form-card">
+          <button class="btn-red full" onclick="getLocationAndOpen()"><i class="fas fa-map-marker-alt"></i> Get My Location</button>
+          <div id="locResult" class="loc-result hidden"></div>
+        </div>
+        <div class="form-card">
+          <button class="btn-maps full" onclick="openHospitals()"><i class="fab fa-google"></i> Find Hospitals on Google Maps</button>
+          <p class="maps-note">Opens Google Maps with hospitals near you</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div class="page" id="page-profile">
+      <div class="page-header">
+        <button class="back-btn" onclick="goTo('page-home')"><i class="fas fa-arrow-left"></i></button>
+        <div class="page-title">My Profile</div>
+      </div>
+      <div class="page-body">
+        <!-- Profile Card -->
+        <div class="profile-card" id="profileCard">
+          <div class="profile-avatar" id="profileAvatar">👤</div>
+          <div class="profile-name" id="profileName">Loading...</div>
+          <div class="profile-email" id="profileEmail"></div>
+          <div class="profile-joined" id="profileJoined"></div>
+          <button class="btn-logout" onclick="logoutUser()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+
+        <!-- My Donations -->
+        <div class="section-head" style="padding:16px 0 12px">My Donation Listings</div>
+        <div id="myDonations"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+      <button class="bnav active" id="bn-home" onclick="goTo('page-home')"><i class="fas fa-home"></i><span>Home</span></button>
+      <button class="bnav" id="bn-donate" onclick="goTo('page-donate')"><i class="fas fa-heart"></i><span>Donate</span></button>
+      <button class="bnav bnav-sos" onclick="goTo('page-emergency')"><span class="sos-text">SOS</span></button>
+      <button class="bnav" id="bn-search" onclick="goTo('page-search')"><i class="fas fa-search"></i><span>Search</span></button>
+      <button class="bnav" id="bn-profile" onclick="goTo('page-profile')"><i class="fas fa-user"></i><span>Profile</span></button>
+    </div>
+
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
